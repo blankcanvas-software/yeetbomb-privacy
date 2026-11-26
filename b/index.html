@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b0b0f">
-<title>A bomb was YEETED at you | YEET BOMB</title>
-<meta property="og:title" content="💣 A bomb was YEETED at you">
-<meta property="og:description" content="Your friends build the traps. Beat this one or it blows up in your hands.">
+<title>A bomb landed in your chat | YEET BOMB</title>
+<meta property="og:title" content="💣 A bomb landed in your chat">
+<meta property="og:description" content="Your friends build the traps. One link, everyone gets one run. Can you beat it?">
 <meta property="og:image" content="https://yeetbomb.softwareblankcanvas.es/card.png">
 <link rel="icon" href="../img/icon.png">
 <link rel="preload" href="/fonts/lilita-one.ttf" as="font" type="font/ttf" crossorigin>
@@ -22,8 +22,8 @@
   <div class="inner">
     <img class="mascot" src="../img/bomb.png" alt="" width="382" height="420">
     <p class="pill">Incoming bomb</p>
-    <h1 class="display" id="title">A bomb was yeeted at you</h1>
-    <p class="lede">Your friends build the traps. Beat this one or it blows up in your hands.</p>
+    <h1 class="display" id="title">A bomb landed in your chat</h1>
+    <p class="lede">Your friends build the traps. Beat this one, then build yours for the chat.</p>
     <div class="code" id="code">BOMB-??????</div>
     <div class="actions">
       <button class="btn btn--yellow btn--block" id="open">Open in YEET BOMB</button>
@@ -60,7 +60,7 @@
   var store = "https://play.google.com/store/apps/details?id=" + pkg + (ok ? "&referrer=" + encodeURIComponent("bomb=" + raw) : "");
   var android = /android/i.test(navigator.userAgent);
   document.getElementById("store").href = store;
-  if (q.get("from")) document.getElementById("title").textContent = (shown ? "@" + shown.toUpperCase() : "A friend") + " yeeted a bomb at you";
+  if (q.get("from")) document.getElementById("title").textContent = (shown ? "@" + shown.toUpperCase() : "A friend") + " threw a bomb in the chat";
   function log(src) {
     fetch(SUPABASE + "/rest/v1/rpc/log_invite_open", { method: "POST", keepalive: true,
       headers: { "apikey": ANON, "Authorization": "Bearer " + ANON, "Content-Type": "application/json" },
