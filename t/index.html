@@ -58,11 +58,11 @@
   var android = /android/i.test(navigator.userAgent);
   if (shown) document.getElementById("title").textContent = "This trap got @" + shown.toUpperCase();
   // iPhones, iPads and computers have no app, so the browser version plays the trap there (only bombs and traps
-  // from links: the full game is the Android app). Android opens it in the app. Until YEET BOMB is public on Google
-  // Play (PRELAUNCH: its store page only offers pre-registration) Android can play in the browser too, listed first.
-  // Set PRELAUNCH to false at launch (and WEB_ANDROID_PLAYS in main.gd).
-  var PRELAUNCH = true;
-  if (ok && (!android || PRELAUNCH)) {
+  // from links: the full game is the Android app). On Android the browser is listed
+  // first too (WEB_FIRST: most friends don't have the app yet), then the app, then Google Play. To send Android to the
+  // app instead, set WEB_FIRST to false here and in b/, and WEB_ANDROID_PLAYS in main.gd.
+  var WEB_FIRST = true;
+  if (ok && (!android || WEB_FIRST)) {
     var web = document.getElementById("web");
     web.href = "../play/?c=" + raw + "&h=" + hop + (from ? "&from=" + encodeURIComponent(from) : "");
     web.classList.remove("hidden");
@@ -80,7 +80,7 @@
       openBtn.classList.replace("btn--yellow", "btn--green");
       openBtn.textContent = "Try it in the app";
       storeBtn.classList.replace("btn--green", "btn--ghost");
-      storeBtn.textContent = "Pre-register on Google Play";
+      storeBtn.textContent = "Get it on Google Play";
       document.getElementById("note").textContent = "No download needed: play it right here in your browser. Already have YEET BOMB? Try it in the app.";
     }
   }
